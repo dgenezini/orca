@@ -1,18 +1,15 @@
 import React from 'react'
-import { getIntlLocale } from '@/i18n/i18n'
+import { uiNumberFormat } from '@/i18n/ui-intl-formatters'
 import { DiffLineCounts } from '@/components/right-sidebar/source-control/listing/diff-line-counts'
 import type { WorkspaceCardDiffStats } from '../../../../../../shared/workspace-cards/workspace-card-facts'
 
-let formatterLocale: string | undefined
-let formatter: Intl.NumberFormat | undefined
+const DIFF_COUNT_FORMAT: Intl.NumberFormatOptions = {
+  notation: 'compact',
+  maximumFractionDigits: 1
+}
 
 function formatDiffCount(count: number): string {
-  const locale = getIntlLocale()
-  if (locale !== formatterLocale) {
-    formatterLocale = locale
-    formatter = new Intl.NumberFormat(locale, { notation: 'compact', maximumFractionDigits: 1 })
-  }
-  return formatter!.format(count)
+  return uiNumberFormat(DIFF_COUNT_FORMAT).format(count)
 }
 
 /** Fixed-width uncommitted diff counts; the title beside them is what shrinks. */
