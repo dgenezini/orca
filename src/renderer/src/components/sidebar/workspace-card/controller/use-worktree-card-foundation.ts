@@ -27,6 +27,7 @@ import {
   type WorktreeCardProps
 } from './worktree-card-model'
 import { getDeleteStateForWorktreeHost } from '../../workspace-actions/deletion/worktree-delete-state-host-match'
+import { useWorktreeCardGitDiff } from './use-worktree-card-git-diff'
 import {
   selectDrawsNewWorktreeCards,
   selectDrawsWorktreeCardV2
@@ -61,6 +62,7 @@ export function useWorktreeCardFoundation({
   )
   const settings = useAppStore((s) => s.settings)
   const cardProps = useAppStore((s) => s.worktreeCardProperties)
+  const gitDiffStats = useWorktreeCardGitDiff({ worktree, repo, cardProps })
   const agentActivityDisplayMode =
     useAppStore((s) => s.agentActivityDisplayMode) ?? DEFAULT_AGENT_ACTIVITY_DISPLAY_MODE
   const hasProjectGroups = useAppStore((s) => s.projectGroups.length > 0)
@@ -248,6 +250,7 @@ export function useWorktreeCardFoundation({
     fetchIssue,
     fetchLinearIssue,
     cardProps,
+    gitDiffStats,
     agentActivityDisplayMode,
     hasProjectGroups,
     newCardStyle,

@@ -23,6 +23,7 @@ export type WorkspaceCardShowOptions = {
   /** Effective: a card with no project line always keeps its display name. */
   displayName: boolean
   icon: boolean
+  gitDiff: boolean
 }
 
 /** What a card template can read about one workspace. Host-neutral: SSH and server workspaces
@@ -64,6 +65,8 @@ export type WorkspaceCardFacts = {
     conflictOperation: string | null
     remoteBranchConflict: { remote: string; branch: string } | null
     cacheTimerActive: boolean
+    /** Uncommitted line counts; null when unavailable or clean. */
+    diff: { added: number; removed: number } | null
   }
   review: {
     provider: string

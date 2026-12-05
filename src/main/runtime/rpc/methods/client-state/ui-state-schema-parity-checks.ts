@@ -16,6 +16,7 @@ type MainOwnedUIState =
   | '_jiraIssueWorktreeCardPropertyDefaulted'
   | '_hostWorktreeCardPropertyDefaulted'
   | '_projectWorktreeCardPropertyDefaulted'
+  | '_gitDiffWorktreeCardPropertyDefaulted'
   | 'starNagBaselineAgents'
   | 'starNagAppVersion'
   | 'starNagNextThreshold'

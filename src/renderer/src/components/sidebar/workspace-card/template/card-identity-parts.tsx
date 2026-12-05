@@ -37,6 +37,7 @@ import {
 } from '../metadata/worktree-card-meta-items'
 import { WorktreeHostContextBadge } from '../host/WorktreeHostContextBadge'
 import { WorktreeTitleInlineRename } from '../identity/WorktreeTitleInlineRename'
+import { WorktreeCardDiffStat } from '../surface/WorktreeCardDiffStat'
 import { useWorktreeCardRolledUpUnread } from '../surface/worktree-card-title-status'
 import { WorktreeCardTitleStatus } from '../surface/worktree-card-title-status-row'
 import {
@@ -238,6 +239,9 @@ export const CARD_IDENTITY_PARTS = {
   )),
   RepoTitle: part(['dimWhenRead'], (props, _children, card) => (
     <CardRepoTitle props={props} card={card} />
+  )),
+  DiffStat: part([], (_props, _children, card) => (
+    <WorktreeCardDiffStat diff={card.gitDiffStats} />
   )),
   TitleStatus: part([], () => <WorktreeCardTitleStatus />),
   TitlePrSlot: part([], (_props, _children, card) => <CardTitlePrSlot card={card} />),

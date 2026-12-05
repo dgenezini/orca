@@ -23,7 +23,8 @@ export const DEFAULT_WORKTREE_CARD_PROPERTIES: WorktreeCardProperty[] = [
   'host',
   'project',
   'display-name',
-  'icon'
+  'icon',
+  'git-diff'
 ]
 
 // Compact metadata stays opt-in through Show properties; the title icon is identity, not metadata.
@@ -68,7 +69,8 @@ export const WORKTREE_CARD_PROPERTIES = [
   'host',
   'project',
   'display-name',
-  'icon'
+  'icon',
+  'git-diff'
 ] as const satisfies readonly WorktreeCardProperty[]
 
 export function normalizeWorktreeCardProperties(
