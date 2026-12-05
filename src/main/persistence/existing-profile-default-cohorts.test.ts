@@ -167,6 +167,35 @@ describe('existing-profile default cohorts', () => {
     expect(createStore().getUI().worktreeCardProperties).not.toContain('project')
   })
 
+  it('backfills the git diff card property once and keeps a later uncheck', async () => {
+    writeDataFile({
+      ...legacyProfile({ compactWorktreeCards: false }),
+      ui: {
+        worktreeCardProperties: ['status', 'unread', 'pr'],
+        _worktreeCardModeDefaulted: true,
+        _inlineAgentsDefaultedForAllUsers: true,
+        _expandedWorktreeCardPropertiesDefaulted: true,
+        _jiraIssueWorktreeCardPropertyDefaulted: true,
+        _hostWorktreeCardPropertyDefaulted: true,
+        _projectWorktreeCardPropertyDefaulted: true
+      }
+    })
+    const migrated = createStore()
+    const migratedProperties = migrated.getUI().worktreeCardProperties
+    expect(migratedProperties).toContain('git-diff')
+    await migrated.flushAsync()
+    await closeTestStores()
+
+    const unchecked = createStore()
+    unchecked.updateUI({
+      worktreeCardProperties: migratedProperties.filter((property) => property !== 'git-diff')
+    })
+    await unchecked.flushAsync()
+    await closeTestStores()
+
+    expect(createStore().getUI().worktreeCardProperties).not.toContain('git-diff')
+  })
+
   it('keeps a customised Compact card free of the project line', async () => {
     writeDataFile({
       ...legacyProfile({ compactWorktreeCards: true }),

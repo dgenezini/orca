@@ -55,7 +55,7 @@ import {
 } from '../../../../../../shared/execution-host/execution-host-health'
 import type { EphemeralVmFailure } from '../../../../../../shared/remote-runtime/ephemeral-vm-recipes/ephemeral-vm-failure-copy'
 import { getWorktreeExecutionHostId } from '../../../../../../shared/execution-host/execution-host'
-import type { WorktreeCardDiffStats } from './WorktreeCardDiffStat'
+import type { WorkspaceCardDiffStats } from '../../../../../../shared/workspace-cards/workspace-card-facts'
 
 const NO_DESCENDANTS: readonly HostScopedWorktreeKey[] = []
 const NO_EXCEPTIONS: readonly SlotException[] = []
@@ -104,7 +104,7 @@ export type TitleStatus = {
   liveWork: 'working' | 'monitoring' | null
   ownAttention: 'needs' | 'failed' | null
   showGitDiff: boolean
-  gitDiff: WorktreeCardDiffStats | null
+  gitDiff: WorkspaceCardDiffStats | null
   at: number | null
   resolveTargets: (kind: SlotException['kind']) => SlotTarget[]
   agentRows: readonly DashboardAgentRow[]
