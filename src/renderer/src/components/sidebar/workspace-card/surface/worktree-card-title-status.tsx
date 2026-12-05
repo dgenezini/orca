@@ -55,6 +55,7 @@ import {
 } from '../../../../../../shared/execution-host/execution-host-health'
 import type { EphemeralVmFailure } from '../../../../../../shared/remote-runtime/ephemeral-vm-recipes/ephemeral-vm-failure-copy'
 import { getWorktreeExecutionHostId } from '../../../../../../shared/execution-host/execution-host'
+import type { WorkspaceCardDiffStats } from '../../../../../../shared/workspace-cards/workspace-card-facts'
 
 const NO_DESCENDANTS: readonly HostScopedWorktreeKey[] = []
 const NO_EXCEPTIONS: readonly SlotException[] = []
@@ -102,6 +103,8 @@ export type TitleStatus = {
   /** Live working / monitoring activity across the workspace or collapsed descendants. */
   liveWork: 'working' | 'monitoring' | null
   ownAttention: 'needs' | 'failed' | null
+  showGitDiff: boolean
+  gitDiff: WorkspaceCardDiffStats | null
   at: number | null
   resolveTargets: (kind: SlotException['kind']) => SlotTarget[]
   agentRows: readonly DashboardAgentRow[]
@@ -183,6 +186,8 @@ export function WorktreeCardTitleStatusProvider({
     ? getEphemeralVmHostState(vmRuntime.status, vmWaking)
     : null
   const vmFailure = vmRuntime?.failure ?? null
+  const showGitDiff = card.cardProps.includes('git-diff')
+  const gitDiff = card.gitDiffStats
   const identity = composeWorktreeHostIdentity(worktree.hostId ?? 'local', worktree.id)
   const markedByUser = useAppStore((s) => Boolean(s.workspacesMarkedUnreadByUser[identity]))
   // Classic and PR focused (v1) fold multiple roots; Minimal (v2) folds even a single root behind the mark stack.
@@ -337,6 +342,8 @@ export function WorktreeCardTitleStatusProvider({
       lineageStatus,
       liveWork,
       ownAttention,
+      showGitDiff,
+      gitDiff,
       at,
       resolveTargets,
       agentRows: agents,
@@ -346,10 +353,12 @@ export function WorktreeCardTitleStatusProvider({
       agents,
       at,
       exceptions,
+      gitDiff,
       lineageStatus,
       liveWork,
       offline,
       ownAttention,
+      showGitDiff,
       pendingBrowserPrompt,
       resolveTargets,
       showStatus,

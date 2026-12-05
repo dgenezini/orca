@@ -15,6 +15,7 @@
     "showDisplayName": "options.show.displayName || !vars.projectRow",
     "titleIcon": "(vars.pinnedRepo || vars.inlineRepo) && options.show.icon",
     "projectLine": "vars.projectRow && vars.showDisplayName",
+    "diffStat": "options.show.gitDiff && git.diff != null && (git.diff.added > 0 || git.diff.removed > 0)",
     "hostLabel": "options.show.host && (!vars.v2 || host.kind != 'local') ? host.contextLabel : null",
     "hostBadge": "vars.hostLabel != null && (!vars.compact || place.showProjectName)",
     "detailsRow": "!vars.v1 || options.detailsRow",
@@ -164,6 +165,10 @@
                   ]
                 }
               ]
+            },
+            {
+              "el": "DiffStat",
+              "when": "vars.diffStat && !vars.newStyle"
             },
             {
               "el": "Row",

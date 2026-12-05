@@ -55,6 +55,7 @@ export type WorktreeCardProperty =
   | 'project'
   | 'display-name'
   | 'icon'
+  | 'git-diff'
 
 export type WorktreeCardMode = 'Default' | 'Compact'
 

@@ -32,7 +32,8 @@ function showOptions(cardProps: readonly WorktreeCardProperty[]): WorkspaceCardS
     host: has('host'),
     project: has('project'),
     displayName: has('display-name') || !has('project'),
-    icon: has('icon')
+    icon: has('icon'),
+    gitDiff: has('git-diff')
   }
   showOptionsCache.set(cardProps, show)
   return show
@@ -89,7 +90,8 @@ export function buildWorkspaceCardFacts(card: WorktreeCardController): Workspace
             branch: card.remoteBranchConflict.branchName
           }
         : null,
-      cacheTimerActive: card.cacheStartedAt != null
+      cacheTimerActive: card.cacheStartedAt != null,
+      diff: card.gitDiffStats
     },
     review: hoverReview
       ? {

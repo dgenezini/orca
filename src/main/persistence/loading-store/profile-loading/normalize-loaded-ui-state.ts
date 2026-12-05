@@ -87,6 +87,7 @@ export function normalizeLoadedUiState(
   const jiraIssueCardPropDefaulted = parsed.ui?._jiraIssueWorktreeCardPropertyDefaulted === true
   const hostCardPropDefaulted = parsed.ui?._hostWorktreeCardPropertyDefaulted === true
   const projectCardPropDefaulted = parsed.ui?._projectWorktreeCardPropertyDefaulted === true
+  const gitDiffCardPropDefaulted = parsed.ui?._gitDiffWorktreeCardPropertyDefaulted === true
   const hadExperimentOn = readDeprecatedExperimentFlag(parsed)
   const deliberateUncheck =
     hadExperimentOn && Array.isArray(rawCardProps) && !rawCardProps.includes('inline-agents')
@@ -147,7 +148,11 @@ export function normalizeLoadedUiState(
           ...hostCandidate,
           ...identityBackfill.filter((property) => !hostCandidate.includes(property))
         ]
-    const normalized = normalizeWorktreeCardProperties(projectCandidate)
+    const gitDiffCandidate =
+      gitDiffCardPropDefaulted || projectCandidate.includes('git-diff')
+        ? projectCandidate
+        : [...projectCandidate, 'git-diff' as const]
+    const normalized = normalizeWorktreeCardProperties(gitDiffCandidate)
     const changed =
       normalized.length !== rawCardProps.length ||
       normalized.some((property, index) => property !== rawCardProps[index])
@@ -159,7 +164,8 @@ export function normalizeLoadedUiState(
     !expandedCardPropsMigrated ||
     !jiraIssueCardPropDefaulted ||
     !hostCardPropDefaulted ||
-    !projectCardPropDefaulted
+    !projectCardPropDefaulted ||
+    !gitDiffCardPropDefaulted
   ) {
     markNeedsSave()
   }

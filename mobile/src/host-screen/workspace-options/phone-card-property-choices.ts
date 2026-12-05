@@ -8,7 +8,8 @@ const PHONE_HIDDEN_CARD_PROPERTIES: ReadonlySet<WorktreeCardProperty> = new Set(
   'ports',
   'project',
   'display-name',
-  'icon'
+  'icon',
+  'git-diff'
 ])
 
 export function phoneCardPropertyChoices<Choice extends WorkspaceViewChoice<WorktreeCardProperty>>(

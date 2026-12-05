@@ -125,6 +125,7 @@ export const PROPERTY_OPTIONS = localizeChoices<ChoiceId<typeof WORKSPACE_CARD_P
     project: () => translate('sidebar.cardProperties.project', 'Project'),
     'display-name': () => translate('sidebar.cardProperties.displayName', 'Display name'),
     icon: () => translate('sidebar.cardProperties.icon', 'Icon'),
+    'git-diff': () => translate('sidebar.cardProperties.gitDiff', 'Git diff'),
     issue: () =>
       translate('auto.components.sidebar.SidebarWorkspaceOptionsMenu.91dfc653e8', 'GitHub ticket'),
     'linear-issue': () =>
@@ -152,6 +153,7 @@ const CARD_DISPLAY_LABELS: Record<
   project: () => translate('sidebar.cardProperties.project', 'Project'),
   'display-name': () => translate('sidebar.cardProperties.displayName', 'Display name'),
   icon: () => translate('sidebar.cardProperties.icon', 'Icon'),
+  'git-diff': () => translate('sidebar.cardProperties.gitDiff', 'Git diff'),
   issue: () =>
     translate('auto.components.sidebar.SidebarWorkspaceOptionsMenu.bdd23b4e07', 'GitHub issues'),
   'linear-issue': () =>

@@ -1052,6 +1052,7 @@
       "project": "Project",
       "displayName": "Display name",
       "icon": "Icon",
+      "gitDiff": "Git diff",
       "name": "Name",
       "agentActivitySort": "Agent Activity",
       "recent": "Recent",

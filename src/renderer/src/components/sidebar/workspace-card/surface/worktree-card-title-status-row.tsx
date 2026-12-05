@@ -12,6 +12,7 @@ import {
   WorktreeCardTitleTime
 } from '../slots/WorktreeCardSlot'
 import { WorktreeCardVmStateBadge } from './WorktreeCardVmStateBadge'
+import { WorktreeCardDiffStat } from './WorktreeCardDiffStat'
 import { useWorktreeCardTitleStatus } from './worktree-card-title-status'
 
 const OFFLINE_SLOT_SIGNAL = { kind: 'offline' } as const
@@ -46,6 +47,7 @@ export function WorktreeCardTitleStatus(): React.JSX.Element | null {
           exceptions={status.exceptions}
           resolveTargets={status.resolveTargets}
         />
+        {status.showGitDiff ? <WorktreeCardDiffStat diff={status.gitDiff} /> : null}
         <LiveTitleTime exceptions={status.exceptions} at={status.at} />
       </>
     )
@@ -117,6 +119,7 @@ export function WorktreeCardTitleStatus(): React.JSX.Element | null {
         // Why: a disconnected bot line hides live status but must still say it is offline.
         <WorktreeCardSlot signal={OFFLINE_SLOT_SIGNAL} now={0} />
       ) : null}
+      {status.showGitDiff ? <WorktreeCardDiffStat diff={status.gitDiff} /> : null}
       {showLiveWorkInTimeSlot ? (
         <span
           role="img"

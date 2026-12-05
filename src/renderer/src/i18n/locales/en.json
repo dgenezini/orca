@@ -297,7 +297,8 @@
       "agentModel": "Agent model",
       "project": "Project",
       "displayName": "Display name",
-      "icon": "Icon"
+      "icon": "Icon",
+      "gitDiff": "Git diff"
     },
     "wslHostOffer": {
       "title": "Run {{distro}} as a host (recommended)",
